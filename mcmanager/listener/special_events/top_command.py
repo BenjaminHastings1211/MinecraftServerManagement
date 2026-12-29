@@ -80,8 +80,8 @@ class TopCommand(Event):
 
     @staticmethod
     def get_details():
-        return "Shows the top 10 players by all-time or interval playtime."
+        return "Ranks players based of playtime in an interval"
 
     @staticmethod
     def get_command():
-        return "!top"
+        return "!top <time interval>"

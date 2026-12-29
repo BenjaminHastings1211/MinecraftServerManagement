@@ -13,6 +13,8 @@ class DeathLocationCommand(Event):
         return self.match["player"]
 
     def action(self, db):
+        message = tellraw.to_player(self.player)
+
         db_player_info = players.get(
             db,
             self.server.id,

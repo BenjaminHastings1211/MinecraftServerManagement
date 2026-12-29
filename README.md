@@ -64,7 +64,6 @@ Run the setup script to load the database schema:
 It uses `.env` to connect to MariaDB and load the database schema. Then apply any migrations:
 
 ```bash
-./db_upgrade.py --dry-run   # list what would run
 ./db_upgrade.py
 ```
 

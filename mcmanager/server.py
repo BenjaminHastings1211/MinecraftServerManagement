@@ -416,21 +416,33 @@ class Server:
 
     def notify(self, message):
         """
-        Send a specially formatted message (see messages/base.py).
+        Send a specially formatted message (see messages/base.py) now.
         Returns True if delivered, False if the target isn't online.
+        Event actions should queue with Event.send instead.
         """
-        reply = self.command(str(message))
+        return self.notify_all([message])[0]
 
-        if not reply:
-            return True
+    def notify_all(self, messages):
+        """
+        Send messages (or raw command strings) in order over one RCON
+        connection. Returns a list of True/False per item, like notify.
+        """
+        results = []
 
-        if reply == "No player was found":
-            return False
+        with self.rcon() as rcon:
+            for message in messages:
+                reply = strip_formatting(
+                    rcon.command(str(message).strip().removeprefix("/"))
+                ).strip()
 
-        if reply.startswith("Showing new "):
-            return True
+                if not reply or reply.startswith("Showing new "):
+                    results.append(True)
+                elif reply == "No player was found":
+                    results.append(False)
+                else:
+                    raise RuntimeError(f"notify failed: {reply}")
 
-        raise RuntimeError(f"notify failed: {reply}")
+        return results
 
     def get_death_count(self, player):
         """

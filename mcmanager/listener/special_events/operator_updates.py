@@ -22,7 +22,7 @@ class PlayerOp(Event):
         try:
             permissions.set_role(db, self.server.id, self.target, permissions.OP)
         except ValueError:
-            self.server.notify(
+            self.send(
                 tellraw.to_player(self.actor)
                 .text(self.target)
                 .text(" does not exist on ")
@@ -47,7 +47,7 @@ class PlayerDeOp(Event):
         try:
             permissions.set_role(db, self.server.id, self.target, permissions.PLAYER)
         except ValueError:
-            self.server.notify(
+            self.send(
                 tellraw.to_player(self.actor)
                 .text(self.target)
                 .text(" does not exist on ")

@@ -52,7 +52,11 @@ def listen(server):
                             )
                             continue
 
-                        event.action(db)
+                        try:
+                            event.action(db)
+                        finally:
+                            # Still send what was queued if the action failed part-way.
+                            event.flush()
 
                     except Exception as e:
                         print(f"Error processing log line: {e}", flush=True)

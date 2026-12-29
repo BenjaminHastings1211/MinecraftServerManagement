@@ -95,7 +95,7 @@ class StatsCommand(Event):
             message.text(f"{title}: ", color="#aaaaaa")
             message.text(str(value), bold=True, color=color)
 
-        self.server.notify(message)
+        self.send(message)
 
 
     @staticmethod

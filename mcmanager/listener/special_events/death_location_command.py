@@ -22,7 +22,7 @@ class DeathLocationCommand(Event):
         )
 
         if db_player_info is None:
-            self.server.notify(
+            self.send(
                 tellraw.to_player(self.player).text("No death location.")
             )
             return
@@ -35,12 +35,12 @@ class DeathLocationCommand(Event):
         )
 
         if result is None:
-            self.server.notify(
+            self.send(
                 tellraw.to_player(self.player).text("No death location.")
             )
             return
 
-        self.server.notify(
+        self.send(
             tellraw.to_player(self.player)
             .text(result["dimension"], bold=True, color="#00ff00")
             .text(": ")

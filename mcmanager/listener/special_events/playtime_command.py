@@ -21,20 +21,20 @@ class PlaytimeCommand(Event):
         playtime = (result["playtime_seconds"] or 0) + result["session_seconds"]
         current_session = result["session_seconds"]
 
-        self.server.notify(
+        self.send(
             tellraw.to_player(self.player)
             .text("━━━ ", color="#555555")
             .text(self.server.name, bold=True, color="#00ff00")
             .text(" ━━━", color="#555555")
         )
 
-        self.server.notify(
+        self.send(
             tellraw.to_player(self.player)
             .text("⌛ Total Playtime: ", color="#aaaaaa")
             .text(duration(playtime), bold=True, color="#55aaff")
         )
 
-        self.server.notify(
+        self.send(
             tellraw.to_player(self.player)
             .text("▶ Current Session: ", color="#aaaaaa")
             .text(

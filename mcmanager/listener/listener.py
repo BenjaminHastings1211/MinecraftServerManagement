@@ -15,7 +15,7 @@ import os
 from mcmanager import cli
 from mcmanager.listener import events
 from mcmanager.console import LogFollower, LogLine
-from mcmanager import tellraw
+from mcmanager.messages import tellraw
 
 
 POLL_INTERVAL = 0.25

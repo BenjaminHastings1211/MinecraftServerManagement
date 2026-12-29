@@ -18,10 +18,12 @@ class Login(Event):
         # Find or create the player.
         player_info = players.get(db, server_id, player_name)
         first_visit = player_info is None
-        player_deaths = player_info['death_count'];
 
         if first_visit:
             player_info = players.create(db, server_id, player_name)
+
+        # Keep the stored count unless Minecraft's stats have a newer one.
+        player_deaths = player_info["death_count"]
 
         # Determine whether the player needs reinitialization.
         reinit_after = servers.get_players_reinit_after(db, server_id)
@@ -52,10 +54,14 @@ class Login(Event):
         if player_uuid is not None:
             self.server.statsService.reload(player_uuid)
             playtime = self.server.statsService.get_playtime_seconds(player_uuid)
-            player_deaths = self.server.statsService.get_deaths(player_uuid)
+            deaths = self.server.statsService.get_deaths(player_uuid)
 
             if playtime is not None:
                 players.set_playtime(db, server_id, player_name, playtime)
+
+            # None until Minecraft has written the player's stats file.
+            if deaths is not None:
+                player_deaths = deaths
 
         # Start the session after checking reinitialization history.
         sessions.start(db, server_id, player_name, at=self.when)

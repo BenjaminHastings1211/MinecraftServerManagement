@@ -1,6 +1,6 @@
 import re
 
-from mcmanager import tellraw
+from mcmanager.messages import tellraw
 from mcmanager.database import players, permissions
 from mcmanager.listener.base import Event
 
@@ -26,7 +26,7 @@ class FindCommand(Event):
         )
 
         if db_target_player_info is None:
-            self.server.notify(
+            self.send(
                 tellraw.to_player(self.player).text("Player not found")
             )
             return
@@ -35,14 +35,14 @@ class FindCommand(Event):
         player_position = self.server.get_player_pos(self.target_player)
 
         if player_dimension is None or player_position is None:
-            self.server.notify(
+            self.send(
                 tellraw.to_player(self.player).text("No location found for player.")
             )
             return
 
         x, y, z = (int(value) for value in player_position)
 
-        self.server.notify(
+        self.send(
             tellraw.to_player(self.player)
             .text(player_dimension, bold=True, color="#00ff00")
             .text(": ")
@@ -56,7 +56,7 @@ class FindCommand(Event):
     #This method will change once we implement admin checks, for now it will just return the string
     @staticmethod
     def get_details():
-        return "[OP Command] Shows the coordinates of the last known location of a player on this server."
+        return "Shows the coordinates of the last known location of a player on this server."
 
     @staticmethod
     def get_command():

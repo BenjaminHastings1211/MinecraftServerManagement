@@ -15,7 +15,7 @@ import os
 from mcmanager import cli
 from mcmanager.listener import events
 from mcmanager.console import LogFollower, LogLine
-from mcmanager import tellraw
+from mcmanager.messages import tellraw
 
 
 POLL_INTERVAL = 0.25
@@ -52,7 +52,11 @@ def listen(server):
                             )
                             continue
 
-                        event.action(db)
+                        try:
+                            event.action(db)
+                        finally:
+                            # Still send what was queued if the action failed part-way.
+                            event.flush()
 
                     except Exception as e:
                         print(f"Error processing log line: {e}", flush=True)

@@ -52,10 +52,6 @@ class StatsCommand(Event):
         mobs_killed = service.get_mobs_killed(player_uuid) if stats_available else None
         blocks_mined = service.get_blocks_mined(player_uuid) if stats_available else None
         distance_km = service.get_distance_traveled_km(player_uuid) if stats_available else None
-        fish_caught = service.get_fish_caught(player_uuid) if stats_available else None
-        animals_bred = service.get_animals_bred(player_uuid) if stats_available else None
-        villager_trades = service.get_villager_trades(player_uuid) if stats_available else None
-
         since_death = seconds_since(result["last_death_date"])
 
         unavailable = "Data not available"
@@ -88,45 +84,19 @@ class StatsCommand(Event):
                 "♥ Since Last Death",
                 duration(since_death) if since_death is not None else unavailable,
                 "#ff7777",
-            ),
-            (
-                "≈ Fish Caught",
-                f"{fish_caught:,}" if fish_caught is not None else unavailable,
-                "#55aaff",
-            ),
-            (
-                "✿ Animals Bred",
-                f"{animals_bred:,}" if animals_bred is not None else unavailable,
-                "#ff55ff",
-            ),
-            (
-                "⚖ Villager Trades",
-                f"{villager_trades:,}" if villager_trades is not None else unavailable,
-                "#55ff55",
-            ),
+            )
         ]
 
         message = tellraw.to_player(self.player)
-        (
-            message
-            .text("━━━ ", color="#555555")
-            .text(self.server.name, bold=True, color="#00ff00")
-            .text(" ━━━", color="#555555")
-            .new_line()
-        )
+        message.text("━━━ ", color="#555555").text(self.server.name, bold=True, color="#00ff00").text(" ━━━", color="#555555")
 
         for i, (title, value, color) in enumerate(stats):
-            self.construct_stat_readout(message, title, value, color, last_line=(i == len(stats) - 1));
-
-        self.server.notify(message)
-
-    @staticmethod
-    def construct_stat_readout(message, title, value, accent_color="#00FF00", last_line=False):
-        message.text(f"{title}: ", color="#aaaaaa")
-        message.text(str(value), bold=True, color=accent_color)
-
-        if not last_line:
             message.new_line()
+            message.text(f"{title}: ", color="#aaaaaa")
+            message.text(str(value), bold=True, color=color)
+
+        self.send(message)
+
 
     @staticmethod
     def get_details():

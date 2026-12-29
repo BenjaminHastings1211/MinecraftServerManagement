@@ -42,7 +42,7 @@ class TopCommand(Event):
             period = "All-time"
 
         if not top_players:
-            self.server.notify(
+            self.send(
                 tellraw.to_player(self.player).text("No player data available.")
             )
             return
@@ -76,12 +76,12 @@ class TopCommand(Event):
             if rank < len(top_players):
                 message.new_line()
 
-        self.server.notify(message)
+        self.send(message)
 
     @staticmethod
     def get_details():
-        return "Shows the top 10 players by all-time or interval playtime."
+        return "Ranks players based of playtime in an interval"
 
     @staticmethod
     def get_command():
-        return "!top"
+        return "!top <time interval>"

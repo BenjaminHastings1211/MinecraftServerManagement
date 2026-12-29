@@ -65,14 +65,14 @@ class Death(Event):
                 int((self.when - last_death_date).total_seconds()),
             )
 
-            self.server.notify(
+            self.send(
                 tellraw.to_all()
                 .text("Last death: ")
                 .text(duration(seconds_since_last_death))
                 .text(" ago")
             )
 
-        self.server.notify(
+        self.send(
             tellraw.to_player(self.player)
             .text("Use '")
             .text("!find death", color="aqua")

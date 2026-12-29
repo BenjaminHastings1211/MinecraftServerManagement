@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 import _bootstrap
 
-from mcmanager import cli, tellraw
+from mcmanager import cli
+from mcmanager.messages import tellraw
 
 def main():
     parser = cli.parser(

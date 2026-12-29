@@ -1,6 +1,6 @@
 import re
 
-from mcmanager import tellraw
+from mcmanager.messages import tellraw
 from mcmanager.database import players, permissions
 from mcmanager.listener.base import Event
 
@@ -32,14 +32,14 @@ class PermCommand(Event):
         )
 
         if db_player_info is None:
-            self.server.notify(
+            self.send(
                 tellraw.to_player(self.player).text("Player not found")
             )
             return
 
         # !perm -> own level, available to everyone
         if self.target_player is None or self.target_player.lower() == self.player.lower():
-            self.server.notify(
+            self.send(
                 tellraw.to_player(self.player)
                 .text("Your permission level: ")
                 .text(self._level_name(db_player_info["permission_id"]), bold=True, color="#00ff00")
@@ -48,7 +48,7 @@ class PermCommand(Event):
 
         # Everything below is OP and above only
         if db_player_info["permission_id"] < permissions.OP:
-            self.server.notify(
+            self.send(
                 tellraw.to_player(self.player).text("You can only view your own permission level.")
             )
             return
@@ -58,7 +58,7 @@ class PermCommand(Event):
             all_players = players.online(db, self.server.id)
 
             if not all_players:
-                self.server.notify(
+                self.send(
                     tellraw.to_player(self.player).text("No players found.")
                 )
                 return
@@ -74,7 +74,7 @@ class PermCommand(Event):
                     .text(self._level_name(info["permission_id"]), bold=True, color="#ff0000")
                 )
 
-            self.server.notify(message)
+            self.send(message)
             return
 
         # !perm <player> -> one player's level
@@ -85,12 +85,12 @@ class PermCommand(Event):
         )
 
         if db_target_player_info is None:
-            self.server.notify(
+            self.send(
                 tellraw.to_player(self.player).text("Player not found")
             )
             return
 
-        self.server.notify(
+        self.send(
             tellraw.to_player(self.player)
             .text(self.target_player, bold=True, color="#00ff00")
             .text(": ")

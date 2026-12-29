@@ -112,30 +112,3 @@ class PlayerStatsService:
         )
 
         return distance_cm / 100000
-
-    def get_fish_caught(self, uuid):
-        """Return the number of fish caught."""
-        custom = self.get_custom_stats(uuid)
-
-        if custom is None:
-            return None
-
-        return custom.get("minecraft:fish_caught", 0)
-
-    def get_animals_bred(self, uuid):
-        """Return the number of animals bred."""
-        custom = self.get_custom_stats(uuid)
-
-        if custom is None:
-            return None
-
-        return custom.get("minecraft:animals_bred", 0)
-
-    def get_villager_trades(self, uuid):
-        """Return the number of trades with villagers."""
-        custom = self.get_custom_stats(uuid)
-
-        if custom is None:
-            return None
-
-        return custom.get("minecraft:traded_with_villager", 0)

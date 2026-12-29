@@ -39,6 +39,7 @@ class Event:
         self.server = server
         self.line = line
         self.match = match
+        self.outbox = []
 
     def __repr__(self):
         return f"{type(self).__name__}({self.line.raw!r})"
@@ -79,6 +80,21 @@ class Event:
         return permissions.check_permission(
             db, self.server.id, self.player, self.permission
         )
+
+    def send(self, message):
+        """
+        Queue a message (or raw command string) to send, in order, after
+        action() returns. For anything whose reply you don't need; use
+        self.server.command(...) for queries.
+        """
+        self.outbox.append(message)
+
+    def flush(self):
+        """Send everything queued by send() over one connection."""
+        messages, self.outbox = self.outbox, []
+
+        if messages:
+            self.server.notify_all(messages)
 
     def action(self, db):
         pass
